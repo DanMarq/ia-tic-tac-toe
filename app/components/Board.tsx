@@ -1,5 +1,16 @@
-export default function Board() {
+import Cell from "./Cell"
+
+type Props = {
+    board: (string | null)[]
+    onPlay: (index: number) => void
+}
+
+export default function Board({board, onPlay}: Props) {
     return (
-        <div></div>
+        <div className="grid grid-cols-3 w-fit">
+            {board.map((cell, i) => (
+                <Cell key={i} value={cell} onClick={()=> onPlay(i)}></Cell>
+            ))}
+        </div>
     )
 }
