@@ -12,6 +12,7 @@ export default function Game() {
         winner,
         draw,
         mode,
+        score,
         startPVP,
         startAI,
         play,
@@ -36,16 +37,16 @@ export default function Game() {
                 <div className="bg-[#1a0a2e] p-8 rounded-[40px] shadow-2xl w-full max-w-md flex flex-col items-center relative">
                     <div className="grid grid-cols-3 gap-4 w-full mb-8">
                         <div className="bg-[#81d4fa] rounded-xl p-3 text-center">
-                            <p className="text-xs font-bold text-[#1a0a2e] uppercase">Player X</p>
-                            <p className="text-2xl font-bold text-[#1a0a2e]">1</p>
+                            <p className="text-xs font-bold text-[#1a0a2e] uppercase">{players[0].name}</p>
+                            <p className="text-2xl font-bold text-[#1a0a2e]">{score.player1}</p>
                         </div>
                         <div className="bg-[#d1e9ff] rounded-xl p-3 text-center">
-                            <p className="text-xs font-bold text-[#1a0a2e] uppercase">Draw</p>
-                            <p className="text-2xl font-bold text-[#1a0a2e]">1</p>
+                            <p className="text-xs font-bold text-[#1a0a2e] uppercase">Empates</p>
+                            <p className="text-2xl font-bold text-[#1a0a2e]">{score.draw}</p>
                         </div>
                         <div className="bg-[#f1c40f] rounded-xl p-3 text-center">
-                            <p className="text-xs font-bold text-[#1a0a2e] uppercase">Player O</p>
-                            <p className="text-2xl font-bold text-[#1a0a2e]">1</p>
+                            <p className="text-xs font-bold text-[#1a0a2e] uppercase">{players[1].name}</p>
+                            <p className="text-2xl font-bold text-[#1a0a2e]">{score.player2}</p>
                         </div>
                     </div>
 

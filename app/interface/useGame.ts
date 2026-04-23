@@ -6,12 +6,30 @@ import { checkWinner, isDraw } from "../engine/logic"
 import { getAIMove } from "../engine/ia"
 
 type Mode = 'pvp' | 'ai'
+type Score = {
+    player1: number
+    player2: number
+    draw: number
+}
 
 export function useGame() {
+    const STORAGE_KEY = 'tictactoe-score'
     const [board, setBoard] = useState<(string | null)[]>(Array(9).fill(null))
     const [current, setCurrent] = useState(0)
     const [mode, setMode] = useState<Mode | null>(null)
     const [difficulty, setDifficulty] = useState<'easy' | 'hard'>('easy')
+    
+    const [score, setScore] = useState<Score>(() => {
+        if (typeof window === 'undefined') {
+            return { player1: 0, player2: 0, draw: 0 }
+        }
+
+        const saved = localStorage.getItem(STORAGE_KEY)
+
+        return saved
+            ? JSON.parse(saved)
+            : { player1: 0, player2: 0, draw: 0 }
+    })
 
     const [players, setPlayers] = useState([
         {
@@ -73,15 +91,37 @@ export function useGame() {
         const win = checkWinner(newBoard)
         if(win) {
             setWinner(win)
+            setScore(prev => {
+                const isPlayer1 = players[0].symbol === win
+
+                return {
+                    ...prev,
+                    player1: isPlayer1 ? prev.player1 + 1 : prev.player1,
+                    player2: !isPlayer1 ? prev.player2 + 1 : prev.player2
+                }
+            })
+            
             return
         }
 
         if (isDraw(newBoard)) {
             setDraw(true)
+
+            setScore(prev => ({
+                ...prev,
+                draw: prev.draw + 1
+            }))
+
             return
         }
 
         setCurrent(prev => prev === 0 ? 1 : 0)
+    }
+
+    function resetScore() {
+        const empty = { player1: 0, player2: 0, draw: 0 }
+        setScore(empty)
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(empty))
     }
 
     useEffect(() => {
@@ -98,6 +138,10 @@ export function useGame() {
         return () => clearTimeout(timeOut)
     }, [current, board])
 
+    useEffect(() => {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(score))
+    }, [score])
+
     function reset() {
         setBoard(Array(9).fill(null))
         setWinner(null)
@@ -106,6 +150,6 @@ export function useGame() {
     }
 
     return {
-        board, players, current, winner, draw, mode, startPVP, startAI, play, reset
+        board, players, current, winner, draw, mode, score, startPVP, startAI, play, reset, resetScore
     }
 }
